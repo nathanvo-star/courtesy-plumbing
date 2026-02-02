@@ -1,5 +1,6 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 
 export const Hero = () => {
     const containerRef = useRef(null);
@@ -8,21 +9,32 @@ export const Hero = () => {
         offset: ["start start", "end start"]
     });
 
-    const yBackground = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-    const opacityContent = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+    // Physics-based smoothing for mobile "weight"
+    const smoothProgress = useSpring(scrollYProgress, {
+        damping: 15,
+        stiffness: 100,
+        mass: 0.5
+    });
+
+    const yBackground = useTransform(smoothProgress, [0, 1], ["0%", "50%"]);
+    const opacityContent = useTransform(smoothProgress, [0, 0.5], [1, 0]);
 
     return (
         <section ref={containerRef} className="relative h-[700px] md:h-screen w-full overflow-hidden bg-navy flex items-center justify-center">
             {/* Background Video/Image with Parallax */}
             <motion.div
                 style={{ y: yBackground }}
-                className="absolute inset-0 z-0"
+                className="absolute inset-0 z-0 will-change-transform"
             >
                 <div className="absolute inset-0 bg-gradient-to-b from-navy/30 via-navy/60 to-navy/90 z-10" /> {/* Gradient Overlay */}
-                <img
+                <Image
                     src="/courtesy-hero-new.webp"
                     alt="Courtesy Plumbing Team"
-                    className="w-full h-full object-cover object-center"
+                    fill
+                    priority
+                    className="object-cover object-center"
+                    sizes="100vw"
+                    quality={90}
                 />
             </motion.div>
 
