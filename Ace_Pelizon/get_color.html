@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <img id="myImage" src="ace_logo_transparent.png" style="display:none;">
+    <div id="result">WAITING</div>
+    <script>
+        window.onload = function () {
+            try {
+                var img = document.getElementById('myImage');
+                var canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                // Sample top center (border area)
+                var p = ctx.getImageData(img.width / 2, 20, 1, 1).data;
+                var hex = "#" + ("000000" + ((p[0] << 16) | (p[1] << 8) | p[2]).toString(16)).slice(-6);
+                document.getElementById('result').innerText = "DETECTED_COLOR:" + hex;
+            } catch (e) {
+                document.getElementById('result').innerText = "ERROR:" + e.message;
+            }
+        };
+        // Also handle image error
+        document.getElementById('myImage').onerror = function () {
+            document.getElementById('result').innerText = "ERROR: Image failed to load";
+        };
+    </script>
+</body>
+
+</html>

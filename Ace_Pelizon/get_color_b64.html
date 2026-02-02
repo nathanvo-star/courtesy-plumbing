@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <img id="myImage"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAmCAYAAADTGStiAAAAAXNSR0IArs4c6QAAAyRJREFUWEe1WAtyGyEMlXAuFfeEcW6UxDM5WHeVkYRACLHe1i0zmY3XwONJTx+M19ud4HDw1zYFAYD//LjIB4IdgHb5H1HnFCyAQIAk38rzd12KDMwv/KC6sL/TDRU0BwbYgMI+fADb28Btb/z19iWotrU/8TngUg8zA8teRMBgPIuf7SCvFdhAbMJozplxt5IC64ytLTO2baWzIq9FD2yTz5jaTAfCxcyfAxsZfgIWoH3rwCaIJoTBz94RshyQmGX0twLbXiI6ZufEJnY5D0xQBANhrzo8C2w+FpVXxgG46rZuTAJEwAEBfGIKAlwwzjXSQQNjCyd9+sV6SmY6mpXk8/iuACt4nRbUSdX8r28f6cwRfPSn6sCLqscAotfDGBv+E66A53guIUFkwOyaXeI1HfaagFWdM44mVzHFoelyHJu6StWYj2eAVa0v88a4qedXrOuKJeMh6CWlcrrrymYLsLgms+IcyxntJXAPejWZqXosBImfnwHOwknjWA/RwTNgDpI6M5ibZ7fcnYkrTwI9bk8BcyUKwD2/i6o/qRd6H4+ZKi0FGOvOuGG4OGZgW2GNgGPM9XgOlJx1B/Y52EKPK4/qYRNVR2DvploWfXuTs2YVLxNDXdKKAG0C2gTqfGtuWgDzIgnGlo8jw3V2YMdpKcyAW9m1RgAluXu/jj7+F8CDuK63L2nRcCrqIydrdR6ZW/wYGIvtaqdpu+KfAIsykxARMKdg5hAPOAO/30nakxOMM2Bj04C5l0btLH2W+y/AZr7WzKGKqyk4mFkOe32/E1Qve6/GJj9rUzNl8+1BTd/7i8j2IXDWS0Qfe1P7RGLA8XbRxcWMVYrDWC5I6mxUPLNm4Iyp4aipbTjwDDimUQPM3KCViANLSU1rV8CWV3t27iESAZv5wjUlhtlwP3sEnPm0qfWgvbEDx1tFs8554LbVcDlb5WwpmHywqnKz4G536DVw9RJxQsjvSEeFgr+7lMvYEtPeOxAFLlXVc/HPi0O/FR6BW6uT5Xm83r4Pf4p4Bvjol4ZTwHOOVsZDLl7E96qa/RUwiUBUn+0iVqvTuZsTwA/otfczU+0e6wAAAABJRU5ErkJggg==">
+    <div id="result">WAITING</div>
+    <script>
+        window.onload = function () {
+            try {
+                var img = document.getElementById('myImage');
+                var canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, 1, 1);
+                var p = ctx.getImageData(0, 0, 1, 1).data;
+                var hex = "#" + ("000000" + ((p[0] << 16) | (p[1] << 8) | p[2]).toString(16)).slice(-6);
+                document.getElementById('result').innerText = "DETECTED_COLOR:" + hex;
+            } catch (e) {
+                document.getElementById('result').innerText = "ERROR:" + e.message;
+            }
+        };
+    </script>
+</body>
+
+</html>
